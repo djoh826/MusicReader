@@ -111,6 +111,17 @@ void ConfigDialog::setup_ui()
     check_append_log_->setWhatsThis(
         "If enabled the log will contain ouput from all runs, otherwise it will be cleared on each app launch");
 
+    check_tap_turn_ = new QCheckBox("Tap To Turn Pages (touchscreen)", this);
+    check_tap_turn_->setWhatsThis(
+        "Tap the right half of the page to go forward, or the left half to go backward.");
+
+    check_swipe_turn_ = new QCheckBox("Swipe To Turn Pages (touchscreen)", this);
+    check_swipe_turn_->setWhatsThis("Swipe from right to left to go forward, or from left to right to go backward.");
+
+    check_two_page_turn_ = new QCheckBox("2 Page Turn (two page view only)", this);
+    check_two_page_turn_->setWhatsThis(
+        "In two page view, each page turn moves 2 pages. When unchecked, each page turn moves 1 page.");
+
     btn_save_ = new QPushButton("Save", this);
     btn_save_->setDefault(true);
     btn_save_->setWhatsThis("Apply all settings changes and close the dialog.");
@@ -144,6 +155,16 @@ void ConfigDialog::setup_ui()
     alignment_layout->addRow("Vertical:", combo_vert_alignment_);
     group_alignment->setLayout(alignment_layout);
     form_layout->addRow(group_alignment);
+
+    QGroupBox* group_turning = new QGroupBox("Page Turning", this);
+    group_turning->setWhatsThis("Controls how pages are turned.");
+    QVBoxLayout* turning_layout = new QVBoxLayout;
+    turning_layout->addWidget(check_tap_turn_);
+    turning_layout->addWidget(check_swipe_turn_);
+    turning_layout->addWidget(check_two_page_turn_);
+    group_turning->setLayout(turning_layout);
+    form_layout->addRow(group_turning);
+
     form_layout->addRow(check_restore_window_position_);
     form_layout->addRow(check_restore_documents_);
     form_layout->addRow(check_allow_oversize_);
@@ -236,6 +257,9 @@ void ConfigDialog::load_settings()
     check_horiz_tabs_->setChecked(!config_.horiz_tabs());
     check_allow_delete_->setChecked(config_.allow_file_delete());
     check_append_log_->setChecked(config_.append_to_log());
+    check_tap_turn_->setChecked(config_.tap_turns_page());
+    check_swipe_turn_->setChecked(config_.swipe_turns_page());
+    check_two_page_turn_->setChecked(config_.page_step_size() == 2);
     edit_musescore_path_->setText(QString::fromStdU16String(config_.musescore_path().u16string()));
 }
 
@@ -291,6 +315,9 @@ void ConfigDialog::save_settings()
     config_.set_horiz_tabs(!check_horiz_tabs_->isChecked());
     config_.set_allow_file_delete(check_allow_delete_->isChecked());
     config_.set_append_to_log(check_append_log_->isChecked());
+    config_.set_tap_turns_page(check_tap_turn_->isChecked());
+    config_.set_swipe_turns_page(check_swipe_turn_->isChecked());
+    config_.set_page_step_size(check_two_page_turn_->isChecked() ? 2 : 1);
     config_.set_musescore_path(std::filesystem::path(edit_musescore_path_->text().toStdU16String()));
 
     accept();

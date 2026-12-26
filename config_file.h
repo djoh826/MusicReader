@@ -70,6 +70,8 @@ private:
     bool musescore_export_overwrite_;
     bool musescore_export_open_after_;
     bool book_save_exports_;
+    bool tap_turns_page_;
+    bool swipe_turns_page_;
 
     bool hide_mouse_cursor_ = false;
     int mouse_hide_delay_secs_ = 3;
@@ -394,6 +396,21 @@ public:
     void set_book_save_exports(bool value)
     {
         book_save_exports_ = value;
+        save();
+    }
+
+
+    bool tap_turns_page() const { return tap_turns_page_; }
+    void set_tap_turns_page(bool value)
+    {
+        tap_turns_page_ = value;
+        save();
+    }
+
+    bool swipe_turns_page() const { return swipe_turns_page_; }
+    void set_swipe_turns_page(bool value)
+    {
+        swipe_turns_page_ = value;
         save();
     }
 

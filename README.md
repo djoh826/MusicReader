@@ -22,7 +22,9 @@ These may not match your concerns or needs. Oh well, this is for me, I'm just re
 
 ## Better Page Turns
 
-MusicReader has a 2 page mode that shows left/right pages side by side. We all have sheet music where a 16 bar movement in a suite starts at the bottom of the right page, requiring an immediate page turn. There is no reason to emulate a bound book, and so MusicReader has options that lets you move forward one page at a time - put the start of the movement on the left page, and now you can see the entire piece on one screen, no page turn required. You can use the left/right arrow keys to advance by one page, or use the Page Step shortcut to toggle whether page up/down keys turn 1 or 2 pages at a time (in two page mode only, it is always 1 page if in single page mode).
+MusicReader has a 2 page mode that shows left/right pages side by side. We all have sheet music where a 16 bar movement in a suite starts at the bottom of the right page, requiring an immediate page turn. There is no reason to emulate a bound book, and so MusicReader has options that lets you move forward one page at a time - put the start of the movement on the left page, and now you can see the entire piece on one screen, no page turn required. You can use the left/right arrow keys to advance by one page, or use the 2 Page Turn setting (also the S shortcut and toolbar button) to choose whether a page turn moves 1 or 2 pages. It is on by default and applies to page up/down keys, taps and swipes (in two page mode only, it is always 1 page if in single page mode).
+
+On a touchscreen you can tap the right half of the page to go forward and the left half to go back. You can also swipe from right to left to go forward and from left to right to go back. Both are on by default and each can be turned off in Settings.
 
 ## Editing
 

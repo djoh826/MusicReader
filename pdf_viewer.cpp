@@ -29,6 +29,14 @@ QSize logical_size(const QPixmap& pixmap)
     return QSize(qRound(static_cast<qreal>(pixmap.width()) / dpr), qRound(static_cast<qreal>(pixmap.height()) / dpr));
 }
 
+bool from_touchscreen(const QMouseEvent* event)
+{
+    return event->pointingDevice()->type() == QInputDevice::DeviceType::TouchScreen;
+}
+
+constexpr int tap_slack_px = 20;
+constexpr int swipe_reach_px = 60;
+
 } // namespace
 
 
@@ -1652,6 +1660,7 @@ void PDFViewer::mousePressEvent(QMouseEvent* event)
         return;
 
     setFocus();
+    finger_origin_.reset();
 
     if (event->button() == Qt::LeftButton && text_annotation_mode_) {
         QPixmap displayed = label_->pixmap();
@@ -2017,7 +2026,14 @@ void PDFViewer::mousePressEvent(QMouseEvent* event)
             return;
         } else {
             // Clicked elsewhere - clear selection
+            const bool was_deselecting = static_cast<bool>(selected_annotation_);
             clear_selection();
+
+            if (!was_deselecting && !page_break_edit_mode_ && from_touchscreen(event)) {
+                finger_origin_ = event->pos();
+                event->accept();
+                return;
+            }
         }
     }
 
@@ -2177,7 +2193,40 @@ void PDFViewer::mouseReleaseEvent(QMouseEvent* event)
         return;
     }
 
+    if (event->button() == Qt::LeftButton && finger_origin_) {
+        const QPoint origin = *finger_origin_;
+        finger_origin_.reset();
+        turn_page_from_touch(origin, event->pos());
+        event->accept();
+        return;
+    }
+
     QWidget::mouseReleaseEvent(event);
+}
+
+
+void PDFViewer::turn_page_from_touch(const QPoint& origin, const QPoint& lifted)
+{
+    SAFE_METHOD;
+    TRACE_FUNCTION;
+    REQUIRES(config_);
+
+    const QPoint travel = lifted - origin;
+    const bool swiped = std::abs(travel.x()) >= swipe_reach_px && std::abs(travel.x()) > std::abs(travel.y());
+    const bool tapped = travel.manhattanLength() <= tap_slack_px;
+
+    bool forward;
+    if (swiped && config_->swipe_turns_page())
+        forward = travel.x() < 0;
+    else if (tapped && config_->tap_turns_page())
+        forward = origin.x() >= label_->geometry().center().x();
+    else
+        return;
+
+    if (forward)
+        page_down();
+    else
+        page_up();
 }
 
 void PDFViewer::on_annotation_text_finished(const QString& text)

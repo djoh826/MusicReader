@@ -1670,6 +1670,7 @@ void MusicReader::on_config_saved()
     refresh_all_documents();
     set_statusbar_visibility();
     set_menu_visibility();
+    page_step_action_->setIcon(config_.page_step_size() == 1 ? page_by_1_icon_ : page_by_2_icon_);
     menuBar()->clear();
     create_menus();
     bookmark_panel_->resume_tracking();
@@ -3235,7 +3236,7 @@ void MusicReader::create_toolbar()
 
     page_step_action_ = new QAction(config_.page_step_size() == 1 ? page_by_1_icon_ : page_by_2_icon_, "", this);
     connect(page_step_action_, &QAction::triggered, this, &MusicReader::toggle_page_step);
-    page_step_action_->setToolTip("Page Step (S)");
+    page_step_action_->setToolTip("2 Page Turn (S)");
     toolbar_->addAction(page_step_action_);
 
     zoomin_icon_ = QIcon(":/MusicReader/images/zoomin.ico");

@@ -310,6 +310,12 @@ void ConfigFile::read(bool reset_on_error)
     if (j.contains("book_save_exports") && j["book_save_exports"].is_boolean())
         book_save_exports_ = j["book_save_exports"].get<bool>();
 
+    if (j.contains("tap_turns_page") && j["tap_turns_page"].is_boolean())
+        tap_turns_page_ = j["tap_turns_page"].get<bool>();
+
+    if (j.contains("swipe_turns_page") && j["swipe_turns_page"].is_boolean())
+        swipe_turns_page_ = j["swipe_turns_page"].get<bool>();
+
     // developer only
     if (j.contains("dev_page_load_delay"))
         page_load_delay_ = j["dev_page_load_delay"].get<int>();
@@ -683,6 +689,8 @@ json ConfigFile::to_json() const
     j["musescore_export_open_after"] = musescore_export_open_after_;
     j["musescore_path"] = std::string(reinterpret_cast<const char*>(musescore_path_.u8string().c_str()));
     j["book_save_exports"] = book_save_exports_;
+    j["tap_turns_page"] = tap_turns_page_;
+    j["swipe_turns_page"] = swipe_turns_page_;
     j["dev_page_load_delay"] = page_load_delay_;
     j["dev_do_async_loads"] = do_async_loads_;
     j["dev_trace_while_debug_logging"] = trace_while_debug_logging_;
@@ -934,6 +942,8 @@ void ConfigFile::set_defaults()
     musescore_export_overwrite_ = true;
     musescore_export_open_after_ = true;
     book_save_exports_ = false;
+    tap_turns_page_ = true;
+    swipe_turns_page_ = true;
     annotation_font_ = FontInfo {}; // Use FontInfo defaults
 }
 
@@ -994,6 +1004,8 @@ std::string ConfigFile::repr() const
     j["musescore_export_open_after"] = musescore_export_open_after_;
     j["musescore_path"] = musescore_path_.string();
     j["book_save_exports"] = book_save_exports_;
+    j["tap_turns_page"] = tap_turns_page_;
+    j["swipe_turns_page"] = swipe_turns_page_;
     j["dev_page_load_delay"] = page_load_delay_;
     j["dev_do_async_loads"] = do_async_loads_;
     j["dev_trace_while_debug_logging"] = trace_while_debug_logging_;

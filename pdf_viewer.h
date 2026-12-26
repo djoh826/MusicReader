@@ -147,6 +147,7 @@ private:
     };
 
     ClickTarget get_click_target(QMouseEvent* event) const;
+    void turn_page_from_touch(const QPoint& origin, const QPoint& lifted);
 
 
     struct PrefetchEntry {
@@ -284,6 +285,7 @@ private:
     bool selected_annotation_moved_ = false;
     bool dragging_annotation_ = false;
     QPoint drag_start_pos_;
+    std::optional<QPoint> finger_origin_;
     bool skip_resize_update_ = false;
     // Set by the first resize. Before that the label has Qt's default size,
     // which would render a tiny page.

@@ -47,6 +47,9 @@ private:
     QCheckBox* check_horiz_tabs_;
     QCheckBox* check_allow_delete_;
     QCheckBox* check_append_log_;
+    QCheckBox* check_tap_turn_;
+    QCheckBox* check_swipe_turn_;
+    QCheckBox* check_two_page_turn_;
 
     QPushButton* btn_save_;
     QPushButton* btn_cancel_;
